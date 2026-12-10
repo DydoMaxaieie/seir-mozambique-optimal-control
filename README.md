@@ -25,6 +25,7 @@ Modelo: 4 macrorregiões x 5 grupos etários x 13 compartimentos (260 EDO), mobi
 | `scripts/13_vacinacao_estratos.py` | Doses, cobertura e distanciamento por região e idade | Resultados (estratos) | segundos |
 | `scripts/14_robustez_controlo.py ic` ou `clin` | Condições iniciais do FBS; eficácia vacinal e parâmetros clínicos | Resultados (robustez) | ~1 min |
 | `scripts/15_matriz_reciproca.py cal` ou `ctl` | Matriz de contactos recíproca: recalibração e controlo | Resultados (robustez) | ~3 min |
+| `scripts/16_estrategias_pesos.py` | Estratégias isoladas (só vacinação, só distanciamento) em função dos pesos e limiar de custo | Resultados (pesos do funcional) | ~1 min |
 
 Teste de regressão: `pytest -q`.
 
