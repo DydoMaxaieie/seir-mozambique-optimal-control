@@ -4,7 +4,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import numpy as np
 from seirmoz import model as M
 from seirmoz.control import setup, K, G, N
-from seirmoz.paths import RESULTS
+from seirmoz.paths import RESULTS, OUT_CONTROLO, aplicar_norm
+aplicar_norm()
 
 def clinico(ihr_scale=1.0, phi_out=0.30, eff=0.70, ifr_exp=1.0):
     """Recalcula os parâmetros clínicos derivados (mesmas fórmulas de model.py)."""
@@ -42,7 +43,7 @@ if modo == "ic":
         dv = np.abs(v - base["v"]).max() / P.vmax.max(); du = np.abs(u - base["u"]).max() / P.umax
         print(f"{nome:22s} J/J0 {J/ (base['J_J0']**-1 * 0 + 1) :.5f} (rel. base {J/ (base['J_J0']*1):.0f}) óbitos {ob:.1f} it {it} max|dv|/vmax {dv:.4f} max|du|/umax {du:.4f}", flush=True)
         rows.append([nome, J, ob, it, dv, du])
-    with open(RESULTS / "controlo" / "condicoes_iniciais.csv", "w", newline="", encoding="utf8") as f:
+    with open(OUT_CONTROLO / "condicoes_iniciais.csv", "w", newline="", encoding="utf8") as f:
         w = csv.writer(f); w.writerow(["inicial", "J", "obitos", "iteracoes", "dv_rel", "du_rel"]); w.writerows(rows)
 else:
     casos = [("base", {}), ("eficácia vacinal 0,5", dict(eff=0.5)), ("eficácia vacinal 0,9", dict(eff=0.9)),
@@ -53,5 +54,5 @@ else:
         clinico(**kw); t = time.time(); r = corre(label=nome)
         print(f"{nome:30s} kappa {r['kappa']:.2f} sem {r['sem']:8.0f} com {r['vu']:7.0f} red {r['red']:5.1f}% doses {r['doses']/1e3:6.0f}k cob/idade {np.round(100*r['cob'][2:],1)} it {r['it']} ({time.time()-t:.0f}s)", flush=True)
         rows.append([nome, round(r['kappa'], 3), round(r['sem'], 1), round(r['vu'], 1), round(r['red'], 1), round(r['doses']), *np.round(100 * r['cob'][2:], 1)])
-    with open(RESULTS / "controlo" / "sensibilidade_clinica.csv", "w", newline="", encoding="utf8") as f:
+    with open(OUT_CONTROLO / "sensibilidade_clinica.csv", "w", newline="", encoding="utf8") as f:
         w = csv.writer(f); w.writerow(["caso", "kappa", "obitos_sem", "obitos_vu", "reducao_pct", "doses", "cob_18_39", "cob_40_59", "cob_60"]); w.writerows(rows)

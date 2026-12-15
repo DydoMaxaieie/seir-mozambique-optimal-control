@@ -3,6 +3,8 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 import numpy as np
+from seirmoz.paths import aplicar_norm
+aplicar_norm()
 from seirmoz.control import setup, adj_rhs, K, G, N
 
 P, J0, k, b = setup(0.1)

@@ -4,6 +4,15 @@ Código da dissertação de mestrado *Modelação Matemático-Epidemiológica da
 
 Modelo: 4 macrorregiões x 5 grupos etários x 13 compartimentos (260 EDO), mobilidade lagrangiana, matriz de contactos de Prem et al. (2021). Controlo óptimo por Princípio do Máximo de Pontryagin, resolvido por varrimento progressivo-regressivo com relaxação 0,5 e RK4 (h = 0,5 d).
 
+## Normalização da força de infecção
+
+A especificação principal da dissertação usa o denominador por idade, N̂_mh (`SEIRMOZ_NORM=idade`, resultados em `results/calibracao_idade/` e `results/controlo_idade/`). O denominador total, N̂_m, é a alternativa (`SEIRMOZ_NORM=total`, resultados em `results/calibracao/` e `results/controlo/`). Os scripts que respeitam a variável usam por omissão `total`, por isso, para reproduzir os resultados principais, defina-a antes de correr:
+
+    # Linux / macOS
+    SEIRMOZ_NORM=idade python scripts/18_figuras_idade.py
+    # Windows (PowerShell)
+    $env:SEIRMOZ_NORM = "idade"; python scripts/18_figuras_idade.py
+
 ## Instalação
 
     python -m venv .venv && source .venv/bin/activate
@@ -26,16 +35,23 @@ Modelo: 4 macrorregiões x 5 grupos etários x 13 compartimentos (260 EDO), mobi
 | `scripts/14_robustez_controlo.py ic` ou `clin` | Condições iniciais do FBS; eficácia vacinal e parâmetros clínicos | Resultados (robustez) | ~1 min |
 | `scripts/15_matriz_reciproca.py cal` ou `ctl` | Matriz de contactos recíproca: recalibração e controlo | Resultados (robustez) | ~3 min |
 | `scripts/16_estrategias_pesos.py` | Estratégias isoladas (só vacinação, só distanciamento) em função dos pesos e limiar de custo | Resultados (pesos do funcional) | ~1 min |
+| `scripts/17_sem_mobilidade.py cal`, `ctl`, `iso`, `esc L` ou `com` | Valor da mobilidade: modelo com Θ = I (recalibrado ou com os β originais), dose-resposta nos fluxos e referência com mobilidade | Resultados (mobilidade) | minutos |
+| `scripts/18_figuras_idade.py` | Ajuste da calibração, incidência com controlo e controlos óptimos (normalização por idade) e números citados no texto | 5 e 6 | segundos |
+| `scripts/19_trajectoria_600.py` | Óbitos acumulados até 600 dias, sem controlo e com controlo para T = 120 e T = 300 | Resultados (horizonte) | minutos |
+| `scripts/20_figuras_anexo.py` | Figuras de anexo: normalização, limiar de custo e horizonte de 600 dias | Apêndice C | segundos |
+| `scripts/21_fig_mobilidade.py` | Figura da dose-resposta da mobilidade | Resultados (mobilidade) | segundos |
 
 Teste de regressão: `pytest -q`.
 
 ## Resultados de referência (caso base, rho = 0,1)
 
-Sem controlo 17 673 óbitos; só vacinação 14 647; só distanciamento 4 614; vacinação e distanciamento 3 921. Convergência em h: 3920,6 / 3921,4 / 3921,6 (h = 1; 0,5; 0,25).
+Normalização por idade (principal): sem controlo 19 347 óbitos; só vacinação 16 360; só distanciamento 6 371; vacinação e distanciamento 5 206 (redução de 73,1 %).
+
+Denominador total (alternativa): sem controlo 17 673 óbitos; só vacinação 14 647; só distanciamento 4 614; vacinação e distanciamento 3 921. Convergência em h: 3920,6 / 3921,4 / 3921,6 (h = 1; 0,5; 0,25).
 
 ## Dados
 
-`data/` contém as séries de casos por macrorregião, a matriz de fluxos, a população por idade e as matrizes de contacto agregadas. Os parâmetros calibrados estão em `results/calibracao/`; `scripts/02_calibracao.py` recalcula-os de raiz, e o optimizador local pode terminar em mínimos ligeiramente diferentes (R² dentro de 0,03 dos publicados), pelo que a dissertação usa os valores guardados.
+`data/` contém as séries de casos por macrorregião, a matriz de fluxos, a população por idade e as matrizes de contacto agregadas. Os parâmetros calibrados estão em `results/calibracao/` (denominador total) e `results/calibracao_idade/` (por idade); `scripts/02_calibracao.py` recalcula-os de raiz, e o optimizador local pode terminar em mínimos ligeiramente diferentes (R² dentro de 0,03 dos publicados), pelo que a dissertação usa os valores guardados.
 
 ## Licença
 

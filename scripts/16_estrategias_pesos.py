@@ -3,7 +3,8 @@ import sys, pathlib, csv, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import numpy as np
 from seirmoz.control import setup, K, G, N
-from seirmoz.paths import RESULTS
+from seirmoz.paths import RESULTS, OUT_CONTROLO, aplicar_norm
+aplicar_norm()
 
 def metricas(P, X, J, J0):
     d0 = P.x0[10] + P.x0[11]
@@ -31,5 +32,5 @@ if __name__ == "__main__":
         print(f"{modo:5s} eta_u {eu:<5} eta_v {ev:<5} obitos {ob:8.0f} red {red:5.1f}% doses {doses/1e3:7.0f}k J/J0 {jj:.4f} it {it} ({time.time()-t:.0f}s)", flush=True)
         rows.append([modo, eu, ev, round(ob0, 1), round(ob, 1), round(red, 2), round(doses), round(jj, 4), it, round(um, 4)])
     suf = "" if len(sys.argv) == 1 else "_" + sys.argv[1].replace("/", "de")
-    with open(RESULTS / "controlo" / f"estrategias_pesos{suf}.csv", "w", newline="", encoding="utf8") as f:
+    with open(OUT_CONTROLO / f"estrategias_pesos{suf}.csv", "w", newline="", encoding="utf8") as f:
         w = csv.writer(f); w.writerow(["estrategia", "eta_u", "eta_v", "obitos_sem", "obitos", "reducao_pct", "doses", "J_sobre_J0", "iteracoes", "u_medio"]); w.writerows(rows)

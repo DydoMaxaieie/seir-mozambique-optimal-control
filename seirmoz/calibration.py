@@ -114,7 +114,8 @@ def metrics(z):
 
 def R0_block(k, bk):
     """R0 do bloco regional (eq. 5.6): T_I * raio espectral de F_kk."""
-    M = np.array([[N[k, g] * bk * Th[k, k] ** 2 * C[g, h] / Nhat[k] for h in range(G)] for g in range(G)])
+    den = (lambda h: Nhat_g[k, h]) if NORM == 'idade' else (lambda h: Nhat[k])
+    M = np.array([[N[k, g] * bk * Th[k, k] ** 2 * C[g, h] / den(h) for h in range(G)] for g in range(G)])
     return TI * max(abs(np.linalg.eigvals(M)))
 
 

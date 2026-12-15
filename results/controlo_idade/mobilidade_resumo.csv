@@ -1,0 +1,4 @@
+modelo,sem_controlo,so_vac,so_dist,vac_dist,red_vu_pct,red_u_pct,red_v_pct,doses_vu
+Com mobilidade (calibração própria),19346.9,16359.5,6371.3,5206.4,73.1,67.1,15.4,1229263
+"Theta=I, beta da versão com mobilidade",18665.4,15849.4,6212.8,5069.8,72.8,66.7,15.1,1177684
+Sem mobilidade (recalibrado),16673.0,13600.7,4413.6,3670.9,78.0,73.5,18.4,1095412

@@ -1,0 +1,5 @@
+modo,estrategia,obitos,infeccoes,doses,J_sobre_J0,kappa,ob_Norte,ob_Centro,ob_SulInt,ob_SulMet,u_Norte,u_Centro,u_SulInt,u_SulMet
+iso,Sem controlo,18665.4,11554944,0,1.0,0.858,556,12109,283,5717,0.0,0.0,0.0,0.0
+iso,Só vacinação,15849.4,10826495,1260547,0.8866,0.858,507,9999,233,5110,0.0,0.0,0.0,0.0
+iso,Só distanciamento,6212.8,8811474,0,0.3873,0.858,399,2917,150,2746,0.0266,0.3237,0.054,0.3314
+iso,Vacinação e distanciamento,5069.8,8213572,1177684,0.3606,0.858,380,2390,141,2160,0.0254,0.3025,0.0508,0.3177
