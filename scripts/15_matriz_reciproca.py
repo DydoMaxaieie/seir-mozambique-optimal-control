@@ -4,10 +4,11 @@ import sys, pathlib, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import numpy as np
 from seirmoz import calibration as cal, model as M
-from seirmoz.paths import CALIB, RESULTS
+from seirmoz.paths import CALIB, RESULTS, SUF, aplicar_norm
+aplicar_norm()
 Ng = M.N.sum(0); Cs = (Ng[:, None] * M.C + (Ng[:, None] * M.C).T) / (2 * Ng[:, None])
 cal.C[:] = Cs; M.C[:] = Cs          # as duas cópias são o mesmo objecto em ambos os módulos
-D = CALIB.parent / 'calibracao_recip'; D.mkdir(exist_ok=True)
+D = CALIB.parent / ('calibracao_recip' + SUF); D.mkdir(exist_ok=True)
 cal.calib_dir = lambda: D
 if sys.argv[1] == 'cal':
     for rho in (0.1,):

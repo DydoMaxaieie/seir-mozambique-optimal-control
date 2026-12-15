@@ -9,7 +9,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import numpy as np
 from scipy.optimize import least_squares
 from seirmoz import calibration as cal
-from seirmoz.paths import RESULTS
+from seirmoz.paths import RESULTS, OUT_CONTROLO, aplicar_norm
+aplicar_norm()
 
 H = 14
 ORIGENS = ["2021-03-15", "2021-04-15", "2021-05-15", "2021-06-10"]
@@ -45,5 +46,5 @@ for D_s in ORIGENS:
         rows.append([D_s, r, round(ins[k], 1), round(rm[k], 1), round(rp[k], 1), round(float(nivel[k]), 1)])
     print(D_s, "modelo", np.round(rm, 1), "persistência", np.round(rp, 1), "nível", np.round(nivel, 1), flush=True)
 cal.T = Tfull
-with open(RESULTS / "controlo" / "validacao_previsao.csv", "w", newline="") as f:
+with open(OUT_CONTROLO / "validacao_previsao.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["origem", "macrorregiao", "rmse_ajuste", "rmse_previsao_14d", "rmse_persistencia_14d", "nivel_medio_observado"]); w.writerows(rows)

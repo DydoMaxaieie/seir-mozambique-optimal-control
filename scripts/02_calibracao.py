@@ -7,7 +7,9 @@ Com --refazer, recalcula de raiz com rho=0.1 (cerca de 2 min) e compara.
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import numpy as np
+import os
 from seirmoz import calibration as cal
+if os.environ.get('SEIRMOZ_NORM','total')=='idade': cal.set_norm('idade')
 
 rho = 0.1
 if "--refazer" in sys.argv:
