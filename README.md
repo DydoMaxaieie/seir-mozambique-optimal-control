@@ -6,12 +6,12 @@ Modelo: 4 macrorregiões x 5 grupos etários x 13 compartimentos (260 EDO), mobi
 
 ## Normalização da força de infecção
 
-A especificação principal da dissertação usa o denominador por idade, N̂_mh (`SEIRMOZ_NORM=idade`, resultados em `results/calibracao_idade/` e `results/controlo_idade/`). O denominador total, N̂_m, é a alternativa (`SEIRMOZ_NORM=total`, resultados em `results/calibracao/` e `results/controlo/`). Os scripts que respeitam a variável usam por omissão `total`, por isso, para reproduzir os resultados principais, defina-a antes de correr:
+A especificação principal da dissertação usa o denominador por idade, N̂_mh (`SEIRMOZ_NORM=idade`, resultados em `results/calibracao_idade/` e `results/controlo_idade/`). O denominador total, N̂_m, é a alternativa (`SEIRMOZ_NORM=total`, resultados em `results/calibracao/` e `results/controlo/`). Os scripts que respeitam a variável usam por omissão `idade`, que é a especificação principal; para obter a alternativa, defina `SEIRMOZ_NORM=total` antes de correr:
 
     # Linux / macOS
-    SEIRMOZ_NORM=idade python scripts/18_figuras_idade.py
+    SEIRMOZ_NORM=total python scripts/04_verificacoes_cap6.py
     # Windows (PowerShell)
-    $env:SEIRMOZ_NORM = "idade"; python scripts/18_figuras_idade.py
+    $env:SEIRMOZ_NORM = "total"; python scripts/04_verificacoes_cap6.py
 
 ## Instalação
 

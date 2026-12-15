@@ -5,8 +5,8 @@ RESULTS = ROOT / "results"
 CALIB = RESULTS / "calibracao"
 
 import os
-# Normalização da força de infecção: SEIRMOZ_NORM=total (denominador N̂_m) ou idade (N̂_mh, convenção padrão, especificação principal v2).
-NORM = os.environ.get("SEIRMOZ_NORM", "total")
+# Normalização da força de infecção: SEIRMOZ_NORM=idade (denominador N̂_mh, especificação principal da dissertação, valor por omissão) ou total (denominador N̂_m, alternativa).
+NORM = os.environ.get("SEIRMOZ_NORM", "idade")
 assert NORM in ("total", "idade"), NORM
 SUF = "" if NORM == "total" else "_idade"
 OUT_CONTROLO = RESULTS / ("controlo" if NORM == "total" else "controlo_idade")
